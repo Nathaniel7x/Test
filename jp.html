@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thailand-Japan Tourism Exchange Monitor</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+        .hover-lift { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-slate-800 pb-12">
+
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-blue-200 shadow-lg">TJ</div>
+                <div class="leading-tight">
+                    <h1 class="text-lg font-bold text-slate-800">Tourism Monitor</h1>
+                    <p class="text-[10px] text-slate-500 font-medium tracking-wide">THAILAND - JAPAN DATA</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+                <i class="far fa-calendar-check text-blue-500"></i> Data Updated: Jan 2026
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <div class="mb-8 flex flex-col md:flex-row justify-between items-end gap-4">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-1">
+                    สถิติการท่องเที่ยว ไทย <span class="text-slate-300 mx-1">/</span> ญี่ปุ่น
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base">วิเคราะห์ความเปลี่ยนแปลงและดุลการท่องเที่ยว (Visitor Arrivals Analysis)</p>
+            </div>
+            <a href="#data-table" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 px-4 py-2 rounded-lg hover:bg-blue-100">
+                <span>ดูตารางข้อมูลละเอียด</span>
+                <i class="fas fa-arrow-down animate-bounce"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+            <div class="bg-white rounded-2xl p-5 card-shadow border-l-[6px] border-blue-500 hover-lift relative group overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-3">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">คนไทยไปญี่ปุ่น (2567)</p>
+                        <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-500 text-sm">
+                            <i class="fas fa-plane-departure transform -rotate-12"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">1,148,848</h3>
+                    <div class="flex items-center gap-2 text-xs font-medium">
+                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded flex items-center gap-1">
+                            <i class="fas fa-arrow-up text-[10px]"></i> 15.4%
+                        </span>
+                        <span class="text-slate-400">vs ปีก่อน</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-3 pt-3 border-t border-slate-100">
+                        <i class="fas fa-info-circle mr-1"></i>ฟื้นตัว 87% เทียบปี 2019
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 card-shadow border-l-[6px] border-orange-500 hover-lift relative group overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-3">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">คนญี่ปุ่นมาไทย (2567)</p>
+                        <div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 text-sm">
+                            <i class="fas fa-plane-arrival transform rotate-12"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800 mb-2 group-hover:text-orange-600 transition-colors">1,050,904</h3>
+                    <div class="flex items-center gap-2 text-xs font-medium">
+                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded flex items-center gap-1">
+                            <i class="fas fa-arrow-up text-[10px]"></i> 30.6%
+                        </span>
+                        <span class="text-slate-400">vs ปีก่อน</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-3 pt-3 border-t border-slate-100">
+                        <i class="fas fa-exclamation-triangle mr-1 text-orange-400"></i>ฟื้นตัว 58% (ชะลอตัว)
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-2xl p-5 card-shadow text-white relative overflow-hidden hover-lift">
+                <div class="relative z-10 h-full flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">ดุลการท่องเที่ยวสุทธิ</p>
+                        <div class="flex items-baseline gap-2">
+                            <h3 class="text-3xl font-bold text-blue-300">+97,944</h3>
+                            <span class="text-xs text-slate-400">คน</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-white/10 rounded-lg backdrop-blur-sm border border-white/5">
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+                            <span class="text-[10px] text-slate-300 uppercase font-bold tracking-wide">สถานะปัจจุบัน</span>
+                        </div>
+                        <p class="text-sm font-medium">
+                            ไทยไปเที่ยวญี่ปุ่น <span class="text-blue-300 font-bold underline decoration-dotted">มากกว่า</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-blue-500 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="lg:col-span-2 bg-white p-5 rounded-2xl card-shadow flex flex-col border border-slate-100">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
+                        <span class="w-1 h-5 bg-blue-600 rounded-full"></span>
+                        แนวโน้มเปรียบเทียบ (Visitor Trend)
+                    </h3>
+                    <div class="flex gap-4 text-[11px] font-semibold bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> ไทยไปญี่ปุ่น
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> ญี่ปุ่นมาไทย
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative w-full h-64"> 
+                    <canvas id="tourismChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100 flex flex-col">
+                <h3 class="font-bold text-base text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-lightbulb text-yellow-500"></i> สรุปประเด็นสำคัญ
+                </h3>
+                <ul class="space-y-4">
+                    <li class="flex gap-3 items-start">
+                        <div class="mt-1 w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-[10px] font-bold flex-shrink-0">1</div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-700">จุดเปลี่ยนปี 2566 (Turning Point)</p>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">ไทยไปญี่ปุ่นแซงหน้าญี่ปุ่นมาไทยครั้งแรกในประวัติศาสตร์ร่วมสมัย เหตุจากค่าเงินเยนอ่อน</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <div class="mt-1 w-5 h-5 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-[10px] font-bold flex-shrink-0">2</div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-700">ญี่ปุ่นฟื้นตัวช้า (Slow Recovery)</p>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">เศรษฐกิจภายในกดดันให้ชาวญี่ปุ่นลดการเดินทางต่างประเทศ</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <div class="mt-1 w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-[10px] font-bold flex-shrink-0">3</div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-700">ปี 2567 ช่องว่างลดลง</p>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">ตลาดญี่ปุ่นมาไทยเริ่มตีตื้น (+30%) ทำให้ Gap ส่วนต่างเริ่มแคบลงกว่าปีก่อน</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="data-table" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200 scroll-mt-24">
+            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-200 flex justify-between items-center">
+                <h3 class="font-bold text-slate-700 text-sm flex items-center gap-2">
+                    <i class="fas fa-table text-slate-400"></i> ตารางข้อมูลดิบ (Detailed Data)
+                </h3>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[600px]">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
+                            <th class="p-4 border-b pl-6">ปี (พ.ศ. / ค.ศ.)</th>
+                            <th class="p-4 border-b text-right">คนไทยไปญี่ปุ่น (คน)</th>
+                            <th class="p-4 border-b text-right">ญี่ปุ่นมาไทย (คน)</th>
+                            <th class="p-4 border-b text-right">ส่วนต่าง</th>
+                            <th class="p-4 border-b text-center pr-6">สถานะ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y divide-slate-100">
+                        <tr class="hover:bg-blue-50/30 transition-colors group">
+                            <td class="p-4 pl-6 font-bold text-slate-800">2567 (2024)</td>
+                            <td class="p-4 text-right font-semibold text-blue-700">1,148,848</td>
+                            <td class="p-4 text-right font-medium text-slate-600">1,050,904</td>
+                            <td class="p-4 text-right text-blue-600 font-bold">+97,944</td>
+                            <td class="p-4 text-center pr-6">
+                                <span class="bg-blue-100 text-blue-700 py-1 px-2.5 rounded text-[10px] font-bold shadow-sm border border-blue-200">ไทยไปมากกว่า</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="p-4 pl-6 text-slate-600">2566 (2023)</td>
+                            <td class="p-4 text-right text-slate-600">995,558</td>
+                            <td class="p-4 text-right text-slate-600">804,205</td>
+                            <td class="p-4 text-right text-blue-500 font-medium">+191,353</td>
+                            <td class="p-4 text-center pr-6">
+                                <span class="bg-slate-100 text-slate-500 py-1 px-2 rounded text-[10px] font-bold">ไทยไปมากกว่า</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="p-4 pl-6 text-slate-600">2565 (2022)</td>
+                            <td class="p-4 text-right text-slate-600">198,037</td>
+                            <td class="p-4 text-right text-slate-600">290,146</td>
+                            <td class="p-4 text-right text-orange-500 font-medium">-92,109</td>
+                            <td class="p-4 text-center pr-6">
+                                <span class="bg-orange-50 text-orange-600 py-1 px-2 rounded text-[10px] font-bold">ญี่ปุ่นมามากกว่า</span>
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-50/50 text-slate-400 text-xs italic">
+                            <td class="p-4 pl-6">2562 (2019 Pre-COVID)</td>
+                            <td class="p-4 text-right">~1,319,000</td>
+                            <td class="p-4 text-right">~1,806,340</td>
+                            <td class="p-4 text-right">-487,340</td>
+                            <td class="p-4 text-center pr-6">Ref. Base Year</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Official Data Sources</span>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://statistics.jnto.go.jp/en/" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-center gap-2 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-200 px-3 py-1.5 rounded-md transition-all shadow-sm hover:shadow-md">
+                        <img src="https://flagcdn.com/w20/jp.png" width="16" alt="Japan Flag" class="rounded-[2px] opacity-80">
+                        <span class="text-xs text-slate-600 group-hover:text-blue-700 font-medium">JNTO Statistics</span>
+                        <i class="fas fa-external-link-alt text-[9px] text-slate-300 group-hover:text-blue-400 ml-1"></i>
+                    </a>
+                    
+                    <a href="https://www.mots.go.th/" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-center gap-2 bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-200 px-3 py-1.5 rounded-md transition-all shadow-sm hover:shadow-md">
+                        <img src="https://flagcdn.com/w20/th.png" width="16" alt="Thai Flag" class="rounded-[2px] opacity-80">
+                        <span class="text-xs text-slate-600 group-hover:text-orange-700 font-medium">MOTS Statistics</span>
+                        <i class="fas fa-external-link-alt text-[9px] text-slate-300 group-hover:text-orange-400 ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const ctx = document.getElementById('tourismChart').getContext('2d');
+        
+        // Config variables
+        const chartFont = "'Sarabun', sans-serif";
+        
+        const tourismChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['2565 (2022)', '2566 (2023)', '2567 (2024)'],
+                datasets: [
+                    {
+                        label: 'คนไทยไปญี่ปุ่น',
+                        data: [198037, 995558, 1148848],
+                        backgroundColor: '#3b82f6', // Blue-500
+                        hoverBackgroundColor: '#2563eb',
+                        borderRadius: 4,
+                        barPercentage: 0.6,
+                        categoryPercentage: 0.8
+                    },
+                    {
+                        label: 'คนญี่ปุ่นมาไทย',
+                        data: [290146, 804205, 1050904],
+                        backgroundColor: '#f97316', // Orange-500
+                        hoverBackgroundColor: '#ea580c',
+                        borderRadius: 4,
+                        barPercentage: 0.6,
+                        categoryPercentage: 0.8
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // Critical for fixed height container
+                plugins: {
+                    legend: { display: false }, // Hide default legend
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        padding: 12,
+                        titleFont: { family: chartFont, size: 13 },
+                        bodyFont: { family: chartFont, size: 12 },
+                        cornerRadius: 6,
+                        displayColors: true,
+                        boxPadding: 4,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) { label += ': '; }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('th-TH').format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [4, 4], color: '#f1f5f9', drawBorder: false },
+                        ticks: {
+                            font: { family: chartFont, size: 10, weight: '500' },
+                            color: '#94a3b8',
+                            callback: function(value) { return (value / 1000000).toFixed(1) + 'M'; }
+                        }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false },
+                        ticks: { 
+                            font: { family: chartFont, weight: '600', size: 11 },
+                            color: '#475569'
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+            }
+        });
+    </script>
+</body>
+</html>
